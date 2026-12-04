@@ -155,9 +155,9 @@ main,header,section,footer{position:relative}
 .player.on .pb{animation:pulse 1s ease-in-out infinite}
 .player.mini{width:auto;border-radius:999px}
 .player.mini .vid{position:absolute;left:-9999px;width:208px;height:200px}
-.player.mini .x{display:none}
 .player:not(.mini) .open{display:none}
 .player.mini .tt{max-width:90px}
+@media(max-width:420px){.player.mini .tt{max-width:40px}.player .sm{width:30px;height:30px}}
 .plist{position:fixed;bottom:80px;inset-inline-end:12px;z-index:32;background:#fff;border:3px solid var(--purple);border-radius:20px;padding:8px;width:250px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003;display:none}
 .player:not(.mini) ~ .plist{bottom:268px}
 .plist.open{display:block;animation:popIn .3s both}
@@ -240,7 +240,7 @@ main,header,section,footer{position:relative}
     <button class="pb" id="pPlay" aria-label="تشغيل">▶</button>
     <button class="sm" id="pNext" aria-label="الأغنية اللي بعدها">⏮</button>
     <button class="tt" id="pTitle" aria-label="قائمة الأغاني">🎵 أغاني</button>
-    <button class="sm x" id="pMin" aria-label="اقفل الأغاني">✕</button>
+    <button class="sm x" id="pMin" aria-label="اظهر أو اخفي الفيديو">📺</button>
   </div>
 </div>
 <div class="plist" id="plist"></div>
@@ -381,14 +381,14 @@ window.onYouTubeIframeAPIReady=()=>{ yt=new YT.Player("yt",{width:208,height:200
     onError:()=>jump(song+1)}}); };
 function ui(){ const live=ytReady&&playing&&!yt.isMuted(); player.classList.toggle("on",live); pPlay.textContent=live?"⏸":"▶"; pTitle.textContent=SONGS[song].t; renderList(); }
 let firstSound=true;
-function sound(){ wantSound=true; if(!ytReady) return; if(firstSound){firstSound=false; yt.seekTo(0,true);} yt.unMute(); yt.setVolume(80); yt.playVideo(); player.classList.remove("mini"); localStorage.setItem("ph_music","on"); ui(); }
+function sound(){ wantSound=true; if(!ytReady) return; if(firstSound){firstSound=false; yt.seekTo(0,true);} yt.unMute(); yt.setVolume(80); yt.playVideo(); localStorage.setItem("ph_music","on"); ui(); }
 function pause(){ if(ytReady){yt.pauseVideo();} playing=false; ui(); }
-function jump(i){ song=(i+SONGS.length)%SONGS.length; if(ytReady){ yt.loadVideoById(SONGS[song].id); if(wantSound){yt.unMute();player.classList.remove("mini");} } ui(); }
+function jump(i){ song=(i+SONGS.length)%SONGS.length; if(ytReady){ yt.loadVideoById(SONGS[song].id); if(wantSound){yt.unMute();} } ui(); }
 function renderList(){ let g=""; plist.innerHTML=SONGS.map((s,k)=>(s.g!==g?`<b>${g=s.g}</b>`:"")+`<button data-k="${k}" class="${k===song?"cur":""}">${s.t}</button>`).join(""); }
 pPlay.onclick=e=>{e.stopPropagation(); (playing&&ytReady&&!yt.isMuted())?pause():sound();};
 document.getElementById("pNext").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song+1);};
 document.getElementById("pPrev").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song-1);};
-document.getElementById("pMin").onclick=e=>{e.stopPropagation(); pause(); wantSound=false; player.classList.add("mini"); localStorage.setItem("ph_music","off");};
+document.getElementById("pMin").onclick=e=>{e.stopPropagation(); player.classList.toggle("mini");};
 pTitle.onclick=e=>{e.stopPropagation(); plist.classList.toggle("open");};
 plist.onclick=e=>{const b=e.target.closest("button[data-k]"); if(b){wantSound=true; jump(+b.dataset.k); plist.classList.remove("open");}};
 document.addEventListener("click",e=>{ if(!e.target.closest("#plist,#player")) plist.classList.remove("open"); });
