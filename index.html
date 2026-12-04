@@ -161,7 +161,7 @@ main,header,section,footer{position:relative}
 .plist{position:fixed;bottom:80px;inset-inline-end:12px;z-index:32;background:#fff;border:3px solid var(--purple);border-radius:20px;padding:8px;width:250px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003;display:none}
 .player:not(.mini) ~ .plist{bottom:268px}
 .plist.open{display:block;animation:popIn .3s both}
-.plist b{display:block;padding:4px 8px 8px;color:var(--purple)}
+.plist b{display:block;padding:10px 8px 6px;color:var(--purple);border-bottom:2px dashed #e6dcff;margin-bottom:4px}
 .plist button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;cursor:pointer}
 .plist button:hover{background:#f6f2ff}.plist button.cur{background:var(--purple);color:#fff}
 .note{position:fixed;pointer-events:none;z-index:30;font-size:20px;color:var(--purple);animation:noteUp 2.2s ease-out forwards}
@@ -350,17 +350,24 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn,.chip");if(
 
 // ===== kids songs: official YouTube uploads (embedding allowed by the channels) =====
 const SONGS=[
- {id:"5wnNBQAkc-A",t:"👶 ماما جابت بيبي"},
- {id:"BFO_wz3nlIs",t:"🦈 بيبي شارك"},
- {id:"NxAvriQWl6E",t:"🐥 هالصيصان"},
- {id:"GZCofNw5U60",t:"🦷 أسناني واوا"},
- {id:"YlAvngCw-ag",t:"🍎 هيلا يا رمانة"},
- {id:"j2g8Z0xd7M4",t:"🦷 يا بابا أسناني"},
- {id:"1MnmrSZ5ZVY",t:"🙈 غميضة"},
- {id:"nO4C9G85L-8",t:"💈 أحلى حلاق"},
- {id:"WXGoO733YgA",t:"🎉 هلا باللي هلّو"},
- {id:"tvESDWfIKyg",t:"😁 سنّو عم يطلع"},
- {id:"pde4d5I9RUo",t:"🌙 صار وقت النوم"}
+ {g:"🇪🇬 أغاني مصرية",id:"9RwU3guLtM8",t:"👩 ماما زمانها جاية - محمد فوزي"},
+ {g:"🇪🇬 أغاني مصرية",id:"gOq61PDr13c",t:"🌅 ذهب الليل طلع الفجر - محمد فوزي"},
+ {g:"🇪🇬 أغاني مصرية",id:"LGUGK3XHNUg",t:"🐴 جدو علي وتوت توت"},
+ {g:"🇪🇬 أغاني مصرية",id:"0NKquMZ1FSE",t:"📻 أجمل أغاني الأطفال المصرية القديمة"},
+ {g:"🇪🇬 أغاني مصرية",id:"y9u4EtGktck",t:"💕 بابا وماما بحبوني"},
+ {g:"🇪🇬 أغاني مصرية",id:"dBWdAfHZsyg",t:"🌷 أنا بحب ماما"},
+ {g:"🇪🇬 أغاني مصرية",id:"aETFVRZSsoc",t:"🎉 أهلاً بالعيد - صفاء أبو السعود"},
+ {g:"🌍 أغاني عربية",id:"5wnNBQAkc-A",t:"👶 ماما جابت بيبي"},
+ {g:"🌍 أغاني عربية",id:"BFO_wz3nlIs",t:"🦈 بيبي شارك"},
+ {g:"🌍 أغاني عربية",id:"NxAvriQWl6E",t:"🐥 هالصيصان"},
+ {g:"🌍 أغاني عربية",id:"GZCofNw5U60",t:"🦷 أسناني واوا"},
+ {g:"🌍 أغاني عربية",id:"YlAvngCw-ag",t:"🍎 هيلا يا رمانة"},
+ {g:"🌍 أغاني عربية",id:"j2g8Z0xd7M4",t:"🦷 يا بابا أسناني"},
+ {g:"🌍 أغاني عربية",id:"1MnmrSZ5ZVY",t:"🙈 غميضة"},
+ {g:"🌍 أغاني عربية",id:"nO4C9G85L-8",t:"💈 أحلى حلاق"},
+ {g:"🌍 أغاني عربية",id:"WXGoO733YgA",t:"🎉 هلا باللي هلّو"},
+ {g:"🌍 أغاني عربية",id:"tvESDWfIKyg",t:"😁 سنّو عم يطلع"},
+ {g:"🌍 أغاني عربية",id:"pde4d5I9RUo",t:"🌙 صار وقت النوم"}
 ];
 let yt=null,ytReady=false,song=0,playing=false,wantSound=false;
 const player=document.getElementById("player"),pPlay=document.getElementById("pPlay"),pTitle=document.getElementById("pTitle"),plist=document.getElementById("plist"),splash=document.getElementById("splash");
@@ -377,7 +384,7 @@ let firstSound=true;
 function sound(){ wantSound=true; if(!ytReady) return; if(firstSound){firstSound=false; yt.seekTo(0,true);} yt.unMute(); yt.setVolume(80); yt.playVideo(); player.classList.remove("mini"); localStorage.setItem("ph_music","on"); ui(); }
 function pause(){ if(ytReady){yt.pauseVideo();} playing=false; ui(); }
 function jump(i){ song=(i+SONGS.length)%SONGS.length; if(ytReady){ yt.loadVideoById(SONGS[song].id); if(wantSound){yt.unMute();player.classList.remove("mini");} } ui(); }
-function renderList(){ plist.innerHTML="<b>🎶 اختار الأغنية</b>"+SONGS.map((s,k)=>`<button data-k="${k}" class="${k===song?"cur":""}">${s.t}</button>`).join(""); }
+function renderList(){ let g=""; plist.innerHTML=SONGS.map((s,k)=>(s.g!==g?`<b>${g=s.g}</b>`:"")+`<button data-k="${k}" class="${k===song?"cur":""}">${s.t}</button>`).join(""); }
 pPlay.onclick=e=>{e.stopPropagation(); (playing&&ytReady&&!yt.isMuted())?pause():sound();};
 document.getElementById("pNext").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song+1);};
 document.getElementById("pPrev").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song-1);};
