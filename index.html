@@ -164,8 +164,7 @@ footer .btn.wa{background:#25d366;color:#fff}
 // Orders: phone call or WhatsApp (same number). WhatsApp message carries the product name + its link.
 const PHONE = "01064767262", WA = "201064767262", TEL = "tel:" + PHONE, SITE = "https://playhouse-kids.github.io/";
 const waLink = (txt) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
-const waProduct = (p) => waLink("أهلاً، عايز أطلب: " + p.n + " (كود " + p.i + ")
-" + SITE + "#p" + p.i);
+const waProduct = (p) => waLink("أهلاً، عايز أطلب: " + p.n + " (كود " + p.i + ")\n" + SITE + "#p" + p.i);
 
 const CATS = {
   skills:{n:"تركيب ومهارات",c:"#ff8a1f"},
