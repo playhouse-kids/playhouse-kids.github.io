@@ -98,7 +98,11 @@ header{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blu
 
 footer{margin-top:40px;background:var(--blue);color:#fff;text-align:center;padding:28px 16px 90px;border-top:6px solid var(--yellow)}
 footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
-.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;border-radius:999px;box-shadow:0 6px 18px #0004}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.fab .btn{border-radius:999px;box-shadow:0 6px 18px #0004}
+.btn.wa{background:#25d366;box-shadow:0 4px 0 #128c4a}
+.card .duo{display:flex;gap:6px}.card .duo .btn{flex:1;padding:8px 6px}
+footer .btn.wa{background:#25d366;color:#fff}
 .empty{text-align:center;color:var(--muted);padding:30px}
 </style>
 </head>
@@ -110,7 +114,7 @@ footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
       <img src="p35.jpg" alt="Playhouse">
       <span><b>Playhouse</b><small>بيت الألعاب</small></span>
     </a>
-    <a class="btn msg" href="#" data-msg>💬 ابعتلنا رسالة</a>
+    <a class="btn wa msg" href="#" data-wa>🟢 واتساب</a>
   </div>
 </header>
 
@@ -140,26 +144,28 @@ footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
     <div class="why-item" style="border-color:var(--yellow)"><div class="ic">🧩</div><b>تعلّم باللعب</b><span>كل لعبة ليها هدف وبتعلّم حاجة</span></div>
     <div class="why-item" style="border-color:var(--green)"><div class="ic">🛡️</div><b>خامات آمنة</b><span>ألوان مبهجة وخامات مناسبة للأطفال</span></div>
     <div class="why-item" style="border-color:var(--purple)"><div class="ic">📚</div><b>عربي وإنجليزي</b><span>حروف وأرقام وكلمات باللغتين</span></div>
-    <div class="why-item" style="border-color:var(--red)"><div class="ic">🚚</div><b>طلب سهل</b><span>ابعتلنا رسالة ونوصلّك لحد البيت</span></div>
+    <div class="why-item" style="border-color:var(--red)"><div class="ic">🚚</div><b>طلب سهل</b><span>كلّمنا أو ابعتلنا واتساب ونوصلّك لحد البيت</span></div>
   </div>
 </section>
 
 <footer>
   <div style="font-size:26px;font-weight:800">Playhouse بيت الألعاب</div>
   <div style="opacity:.9;margin:4px 0 14px">ألعاب ذكية.. لتنمية أفضل 💙</div>
-  <a class="btn" href="#" data-msg>💬 ابعتلنا على فيسبوك</a>
+  <a class="btn wa" href="#" data-wa>🟢 واتساب</a> <a class="btn" href="tel:01064767262">📞 01064767262</a>
 </footer>
 
-<a class="btn red fab" href="#" data-msg>💬 اطلب دلوقتي</a>
+<div class="fab"><a class="btn wa" href="#" data-wa>🟢 واتساب</a><a class="btn" href="tel:01064767262">📞 اتصل بينا</a></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet" id="sheet"></div>
 </div>
 
 <script>
-// Orders go to the Facebook page by Messenger (no phone number for now).
-const PAGE = "iomeiat7";
-const msgLink = (txt) => "https://m.me/" + PAGE + (txt ? "?text=" + encodeURIComponent(txt) : "");
+// Orders: phone call or WhatsApp (same number). WhatsApp message carries the product name + its link.
+const PHONE = "01064767262", WA = "201064767262", TEL = "tel:" + PHONE, SITE = "https://playhouse-kids.github.io/";
+const waLink = (txt) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt);
+const waProduct = (p) => waLink("أهلاً، عايز أطلب: " + p.n + " (كود " + p.i + ")
+" + SITE + "#p" + p.i);
 
 const CATS = {
   skills:{n:"تركيب ومهارات",c:"#ff8a1f"},
@@ -211,7 +217,7 @@ function renderGrid(){
     return `<article class="card" style="--accent:${cat.c}" data-i="${p.i}">
       <div class="pic"><img loading="lazy" src="p${p.i}.jpg" alt="${p.n}"></div>
       <div class="body"><span class="tag">${cat.n}</span><h3>${p.n}</h3><p>${p.d}</p>
-      <a class="btn" style="background:${cat.c};box-shadow:0 4px 0 #0002" href="${msgLink("عايز أعرف تفاصيل: "+p.n)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 اطلبها</a></div>
+      <div class="duo" onclick="event.stopPropagation()"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 واتساب</a><a class="btn" href="${TEL}">📞 اتصل</a></div></div>
     </article>`}).join("") : `<div class="empty">مفيش ألعاب هنا لسه</div>`;
 }
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderGrid();});
@@ -225,13 +231,14 @@ function openP(i){
     <div class="info"><span class="tag" style="background:${cat.c};color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px">${cat.n}</span>
       <h3>${p.n}</h3><p style="font-size:18px;color:var(--muted);margin:0">${p.d}</p>
       <ul>${p.f.map(x=>`<li>✅ ${x}</li>`).join("")}</ul>
-      <div class="actions"><a class="btn red" href="${msgLink("عايز أطلب: "+p.n)}" target="_blank" rel="noopener">💬 اطلبها دلوقتي</a></div>
+      <div class="actions"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 اطلبها واتساب</a><a class="btn" href="${TEL}">📞 اتصل ${PHONE}</a></div>
     </div>`;
   modal.classList.add("open");
 }
 modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))modal.classList.remove("open");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open");});
-document.querySelectorAll("[data-msg]").forEach(a=>{a.href=msgLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
+{const m=location.hash.match(/^#p(d+)$/);if(m&&P.some(x=>x.i===+m[1]))openP(+m[1]);}
 renderChips();renderGrid();
 </script>
 </body>
