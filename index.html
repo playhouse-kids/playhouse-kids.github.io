@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playhouse بيت الألعاب | ألعاب ذكية.. لتنمية أفضل</title>
+<meta name="description" content="بيت الألعاب Playhouse: ألعاب تعليمية للأطفال بتنمّي التفكير والتركيز والمهارات. اطلب بسهولة برسالة.">
+<meta property="og:title" content="Playhouse بيت الألعاب">
+<meta property="og:description" content="ألعاب ذكية.. لتنمية أفضل 🧸 ألعاب تعليمية مختارة لطفلك">
+<meta property="og:image" content="p30.jpg">
+<link rel="icon" href="p35.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f6fd1; --blue-d:#164f99; --red:#ef3b3b; --yellow:#ffc928; --green:#2fb35a; --purple:#8b5cf6; --orange:#ff8a1f;
+  --ink:#1d2a44; --muted:#5b6b88; --bg:#fffaf0; --card:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 10% 20%,#ffe9a8 0 6px,transparent 7px),radial-gradient(circle at 80% 60%,#cfe5ff 0 7px,transparent 8px),radial-gradient(circle at 40% 90%,#ffd3d3 0 5px,transparent 6px);
+  background-size:220px 220px;}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:4px dashed var(--yellow)}
+.bar{max-width:1150px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--blue)}
+.brand b{font-size:22px;line-height:1;color:var(--blue)}
+.brand small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.bar .msg{margin-inline-start:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;
+  border-radius:999px;padding:10px 18px;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--blue-d);transition:transform .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #b52626}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #1f7f3f}
+
+/* hero */
+.hero{max-width:1150px;margin:18px auto 0;padding:0 16px}
+.hero-box{position:relative;border-radius:28px;overflow:hidden;background:#fff;border:4px solid #fff;box-shadow:0 10px 30px #1f6fd122}
+.hero-box img{width:100%;aspect-ratio:900/334;object-fit:cover}
+.hero-text{text-align:center;padding:22px 16px 6px}
+.hero-text h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.15;font-weight:800}
+.hero-text h1 .c1{color:var(--red)} .hero-text h1 .c2{color:var(--blue)} .hero-text h1 .c3{color:var(--green)}
+.hero-text p{margin:8px auto 16px;max-width:620px;font-size:19px;color:var(--muted)}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 4px}
+.perk{background:#fff;border-radius:18px;padding:8px 14px;font-weight:700;font-size:16px;box-shadow:0 3px 0 #0000000d;border:2px solid}
+.perk:nth-child(1){border-color:var(--yellow)} .perk:nth-child(2){border-color:var(--green)} .perk:nth-child(3){border-color:var(--purple)} .perk:nth-child(4){border-color:var(--red)}
+
+/* filter */
+.shop{max-width:1150px;margin:26px auto;padding:0 16px}
+.shop h2{font-size:32px;margin:0 0 12px;text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:800px){.chips{justify-content:center;flex-wrap:wrap}}
+.chip{flex:0 0 auto;border:3px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 16px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 var(--accent,#ffc928);border:3px solid var(--accent,#ffc928);cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg)}
+.card .pic{background:#fff;aspect-ratio:1;display:grid;place-items:center;padding:8px}
+.card .pic img{width:100%;height:100%;object-fit:contain}
+.card .body{padding:8px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#ffc928);border-radius:999px;padding:1px 10px}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;flex:1}
+.card .btn{justify-content:center;padding:8px 10px;font-size:15px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#1d2a4499;display:none;place-items:center;z-index:50;padding:14px}
+.modal.open{display:grid}
+.sheet{background:#fff;border-radius:26px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr;border:4px solid var(--yellow);position:relative}
+@media(min-width:720px){.sheet{grid-template-columns:1fr 1fr}}
+.sheet .pic{background:#fff;padding:14px}
+.sheet .info{padding:18px 20px 22px}
+.sheet h3{margin:0 0 8px;font-size:26px;color:var(--blue)}
+.sheet ul{padding:0;margin:8px 0 16px;list-style:none}
+.sheet li{padding:6px 0;font-size:17px;border-bottom:1px dashed #e7ecf5}
+.sheet .x{position:absolute;top:10px;inset-inline-start:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
+.sheet .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* why */
+.why{max-width:1150px;margin:36px auto;padding:0 16px}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:800px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+.why-item{background:#fff;border-radius:22px;padding:18px;text-align:center;border:3px solid}
+.why-item .ic{font-size:40px}
+.why-item b{display:block;font-size:19px;margin:4px 0}
+.why-item span{color:var(--muted);font-size:15px}
+
+footer{margin-top:40px;background:var(--blue);color:#fff;text-align:center;padding:28px 16px 90px;border-top:6px solid var(--yellow)}
+footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;border-radius:999px;box-shadow:0 6px 18px #0004}
+.empty{text-align:center;color:var(--muted);padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">
+      <img src="p35.jpg" alt="Playhouse">
+      <span><b>Playhouse</b><small>بيت الألعاب</small></span>
+    </a>
+    <a class="btn msg" href="#" data-msg>💬 ابعتلنا رسالة</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-box"><img src="p29.jpg" alt="Playhouse ألعاب ذكية لتنمية أفضل"></div>
+  <div class="hero-text">
+    <h1><span class="c1">العب..</span> <span class="c2">اتعلّم..</span> <span class="c3">واكبر!</span></h1>
+    <p>ألعاب تعليمية مختارة بعناية، بتخلي طفلك يتعلّم ويكتشف ويطوّر مهاراته وهو مبسوط 🧸🌈</p>
+    <div class="perks">
+      <span class="perk">🧠 بتنمّي التفكير</span>
+      <span class="perk">✋ مهارات حركية</span>
+      <span class="perk">🎨 إبداع وخيال</span>
+      <span class="perk">👶 لكل الأعمار</span>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <h2>🎁 ألعابنا</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="why">
+  <h2 style="text-align:center;font-size:30px;margin:0 0 14px">ليه Playhouse؟ 💛</h2>
+  <div class="why-grid">
+    <div class="why-item" style="border-color:var(--yellow)"><div class="ic">🧩</div><b>تعلّم باللعب</b><span>كل لعبة ليها هدف وبتعلّم حاجة</span></div>
+    <div class="why-item" style="border-color:var(--green)"><div class="ic">🛡️</div><b>خامات آمنة</b><span>ألوان مبهجة وخامات مناسبة للأطفال</span></div>
+    <div class="why-item" style="border-color:var(--purple)"><div class="ic">📚</div><b>عربي وإنجليزي</b><span>حروف وأرقام وكلمات باللغتين</span></div>
+    <div class="why-item" style="border-color:var(--red)"><div class="ic">🚚</div><b>طلب سهل</b><span>ابعتلنا رسالة ونوصلّك لحد البيت</span></div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:26px;font-weight:800">Playhouse بيت الألعاب</div>
+  <div style="opacity:.9;margin:4px 0 14px">ألعاب ذكية.. لتنمية أفضل 💙</div>
+  <a class="btn" href="#" data-msg>💬 ابعتلنا على فيسبوك</a>
+</footer>
+
+<a class="btn red fab" href="#" data-msg>💬 اطلب دلوقتي</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+// Orders go to the Facebook page by Messenger (no phone number for now).
+const PAGE = "iomeiat7";
+const msgLink = (txt) => "https://m.me/" + PAGE + (txt ? "?text=" + encodeURIComponent(txt) : "");
+
+const CATS = {
+  skills:{n:"تركيب ومهارات",c:"#ff8a1f"},
+  boards:{n:"ألواح خشب تعليمية",c:"#2fb35a"},
+  write:{n:"رسم وكتابة",c:"#8b5cf6"},
+  baby:{n:"للرُّضّع",c:"#ef3b3b"},
+  smart:{n:"ألعاب ذكية",c:"#1f6fd1"}
+};
+const P = [
+ {i:2, c:"skills", n:"متاهة الخرز بشكل الأسد", d:"طفلك يحرّك الخرز الملوّن على السلوك، ويقوّي إيده وتركيزه.", f:["تنمية المهارات الحركية الدقيقة","التعرّف على الألوان والعد","تقوية التآزر بين العين والإيد"]},
+ {i:3, c:"smart", n:"الكروت الناطقة", d:"دخّل الكارت في الجهاز يقولك الكلمة بالعربي والإنجليزي.", f:["بتزوّد حصيلة الكلمات","بتنمّي النطق والاستماع","بديل مفيد بعيد عن الموبايل"]},
+ {i:4, c:"skills", n:"صندوق الأشكال الخشب", d:"كل شكل ليه مكانه، وطفلك يدوّر عليه ويركّبه بنفسه.", f:["تنمية التفكير المنطقي","التعرّف على الأشكال والألوان","تقوية المهارات الحركية"]},
+ {i:5, c:"skills", n:"خرز تعليمي ملوّن", d:"يلضم الخرز في الخيط ويعمل عقود وأشكال من خياله.", f:["تطوير المهارات الحركية الدقيقة","تعلّم الألوان والأشكال","تقوية الصبر والتركيز"]},
+ {i:6, c:"skills", n:"مكعب الأشكال الملوّن", d:"يحط كل شكل في الفتحة المناسبة ويفرح بكل نجاح.", f:["تعلّم الأشكال الهندسية","تنمية التفكير وحل المشكلات","مناسبة من عمر سنة"]},
+ {i:7, c:"skills", n:"لعبة المطرقة والكرات", d:"يخبط على الكورة بالمطرقة الخشب ويشوفها بتنزل وتطلع.", f:["تنمية التآزر بين العين والإيد","التعرّف على الألوان","تفريغ الطاقة بطريقة مفيدة"]},
+ {i:8, c:"skills", n:"لوحة تركيب الأشكال الهندسية", d:"خمس أشكال وألوان، يركّب القطع فوق بعض بالترتيب.", f:["تعلّم الأشكال والألوان والعد","تنمية التفكير والترتيب","تقوية المهارات الحركية"]},
+ {i:9, c:"skills", n:"Puzzle Blocks مكعبات تركيب", d:"قطع ملوّنة كتير بتتركّب في بعض بسهولة، يبني بيها اللي نفسه فيه.", f:["تنمية الإبداع والخيال","تقوية التركيز","تطوير المهارات الحركية الدقيقة"]},
+ {i:10,c:"skills", n:"لعبة الصواميل والمسامير", d:"يلف الصامولة على المسمار، ويركّب ويفك بإيده.", f:["تقوية عضلات الإيد والأصابع","التعرّف على الأشكال والألوان","تنمية التفكير والمطابقة"]},
+ {i:11,c:"skills", n:"لعبة تركيب الندفة Snowflake", d:"قطع بتشبك في بعض، يعمل بيها ورود وعربيات وأشكال ملهاش آخر.", f:["تنمية الإبداع والخيال","تقوية المهارات الحركية","ممتعة في اللعب الجماعي"]},
+ {i:13,c:"skills", n:"مكعبات التركيب الكبيرة", d:"شنطة مكعبات ملوّنة بحجم مناسب لإيد الطفل، يبني بيوت وأبراج وعربيات.", f:["تنمية الإبداع","تعلّم الألوان","تطوير المهارات الحركية"]},
+ {i:14,c:"skills", n:"لوحة التركيب 3D Puzzle", d:"يحط الأوتاد الملوّنة في اللوحة ويرسم بيها أشكال وصور.", f:["تنمية الإبداع والتعرّف على الألوان","تقوية المهارات الحركية الدقيقة","تقوية التركيز والصبر"]},
+ {i:18,c:"boards", n:"ألواح الحروف والأرقام الخشب", d:"حروف عربي وإنجليزي وأرقام، كل قطعة ليها مكانها.", f:["تعلّم الحروف والأرقام","تقوية الذاكرة والتركيز","مناسبة من 3 سنين"]},
+ {i:21,c:"boards", n:"ألواح الفواكه والخضروات", d:"يتعرّف على أشكال وأسماء الفواكه والخضار وهو بيركّب.", f:["أسماء بالعربي والإنجليزي","تقوية الذاكرة","تطوير المهارات الحركية"]},
+ {i:22,c:"boards", n:"لوح أجزاء الجسم وملامح الوش", d:"يتعلّم إيده ورجله وعينه وودنه بالعربي والإنجليزي.", f:["تعلّم أجزاء الجسم","تنمية التركيز والذاكرة","مناسبة من 3 سنين"]},
+ {i:23,c:"boards", n:"ألواح الأشكال والألوان", d:"لوحتين: واحدة للأشكال وواحدة للألوان، يطابق كل قطعة بمكانها.", f:["تعلّم الأشكال","تعلّم الألوان","تقوية المهارات الحركية"]},
+ {i:24,c:"boards", n:"لوح المهن", d:"دكتور، شرطي، مطافي، طباخ.. يتعرّف على المهن وهو بيركّب.", f:["بالعربي والإنجليزي","بيوسّع خيال الطفل","بينمّي المهارات الحركية"]},
+ {i:16,c:"write", n:"Magic Water Book", d:"ارسم بالميه بس والصفحة تتلوّن، ولما تنشف ترجع زي ما كانت.", f:["بيشجّع الإبداع","يتستخدم مرات كتير","من غير ألوان ولا بهدلة"]},
+ {i:17,c:"write", n:"لوحة الرسم LCD", d:"يرسم ويكتب ويمسح بزرار واحد ويبدأ من جديد. شاشة 8.5 بوصة.", f:["بتشجّع الرسم والخيال","مناسبة للتدريب على الكتابة","خفيفة وسهلة الحمل"]},
+ {i:19,c:"write", n:"مجموعة كراسات اكتب وامسح", d:"أرقام وحروف عربي وإنجليزي وفواكه، يكتب ويمسح ويعيد.", f:["تدريب على الكتابة","تتستخدم أكتر من مرة","مناسبة للبيت والحضانة"]},
+ {i:20,c:"write", n:"كراسة اكتب وامسح الأرقام", d:"أرقام عربي وإنجليزي، يكتب ويمسح ويرجع يتدرّب تاني.", f:["تعلّم كتابة الأرقام","تنمية التركيز","تتستخدم مرات كتير"]},
+ {i:25,c:"write", n:"حقيبة التوصيل", d:"أنشطة توصيل بتنمّي الملاحظة والربط، بالقلم اللي بيتمسح.", f:["تنمية الإدراك البصري","تقوية التركيز","تتستخدم مرات كتير"]},
+ {i:26,c:"write", n:"لعبة المتاهات", d:"مستويات متعددة من المتاهات، يدوّر على الطريق الصح بالقلم.", f:["تنمية التفكير وحل المشكلات","تجهيز الإيد للكتابة","تقوية التركيز"]},
+ {i:27,c:"write", n:"أقلام اكتب وامسح", d:"أقلام مناسبة للكراسات والألواح، بتتمسح بسهولة.", f:["لون واضح","مسح سهل","مناسبة لإيد الطفل"]},
+ {i:28,c:"write", n:"ماسكات القلم للأطفال", d:"بتساعد طفلك يمسك القلم المسكة الصح من أول يوم كتابة.", f:["تحسين مسكة القلم","بتريّح صوابع الطفل","ألوان مبهجة"]},
+ {i:12,c:"baby",  n:"Baby Soft Book كتب قماش", d:"كتب قماش ناعمة بصور واضحة لحيوانات ومواصلات بالعربي والإنجليزي.", f:["مناسبة من أول شهور","بتنمّي الانتباه والفضول","بتحبب الطفل في الكتب"]},
+ {i:15,c:"baby",  n:"كتاب الأبيض والأسود للرُّضّع", d:"كتاب قماش ناعم برسومات بسيطة تشد عين البيبي.", f:["بينمّي حاسة البصر","بيشجّع التركيز","خامة ناعمة وآمنة"]}
+];
+
+const grid = document.getElementById("grid"), chips = document.getElementById("chips");
+let cur = "all";
+function renderChips(){
+  const all = [["all","الكل 🌈"]].concat(Object.entries(CATS).map(([k,v])=>[k,v.n]));
+  chips.innerHTML = all.map(([k,n])=>`<button class="chip${k===cur?" on":""}" data-c="${k}">${n}</button>`).join("");
+}
+function renderGrid(){
+  const list = P.filter(p=>cur==="all"||p.c===cur);
+  grid.innerHTML = list.length ? list.map(p=>{
+    const cat = CATS[p.c];
+    return `<article class="card" style="--accent:${cat.c}" data-i="${p.i}">
+      <div class="pic"><img loading="lazy" src="p${p.i}.jpg" alt="${p.n}"></div>
+      <div class="body"><span class="tag">${cat.n}</span><h3>${p.n}</h3><p>${p.d}</p>
+      <a class="btn" style="background:${cat.c};box-shadow:0 4px 0 #0002" href="${msgLink("عايز أعرف تفاصيل: "+p.n)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 اطلبها</a></div>
+    </article>`}).join("") : `<div class="empty">مفيش ألعاب هنا لسه</div>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderGrid();});
+grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openP(+c.dataset.i);});
+
+const modal=document.getElementById("modal"), sheet=document.getElementById("sheet");
+function openP(i){
+  const p=P.find(x=>x.i===i), cat=CATS[p.c];
+  sheet.innerHTML=`<button class="x" aria-label="إغلاق">×</button>
+    <div class="pic"><img src="p${p.i}.jpg" alt="${p.n}"></div>
+    <div class="info"><span class="tag" style="background:${cat.c};color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px">${cat.n}</span>
+      <h3>${p.n}</h3><p style="font-size:18px;color:var(--muted);margin:0">${p.d}</p>
+      <ul>${p.f.map(x=>`<li>✅ ${x}</li>`).join("")}</ul>
+      <div class="actions"><a class="btn red" href="${msgLink("عايز أطلب: "+p.n)}" target="_blank" rel="noopener">💬 اطلبها دلوقتي</a></div>
+    </div>`;
+  modal.classList.add("open");
+}
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))modal.classList.remove("open");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open");});
+document.querySelectorAll("[data-msg]").forEach(a=>{a.href=msgLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
+renderChips();renderGrid();
+</script>
+</body>
+</html>
