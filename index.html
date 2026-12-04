@@ -132,24 +132,41 @@ main,header,section,footer{position:relative}
 .burst{position:fixed;pointer-events:none;z-index:99;font-size:22px;animation:burst .9s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
 
-/* ===== music player ===== */
-.player{position:fixed;bottom:18px;inset-inline-end:14px;z-index:31;display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--purple);border-radius:999px;padding:5px 7px;box-shadow:0 6px 18px #0003;max-width:calc(100vw - 180px)}
+/* ===== welcome splash ===== */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 30% 20%,#fff3c4,#ffd6e8 45%,#cfe5ff);transition:opacity .35s}
+.splash.hide{opacity:0;pointer-events:none}
+.splash .box{text-align:center;max-width:420px}
+.splash img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 8px 24px #0002;margin:auto;animation:hop 2s ease-in-out infinite}
+.splash h2{font-size:clamp(28px,7vw,40px);margin:14px 0 4px;color:var(--blue)}
+.splash p{font-size:19px;color:var(--muted);margin:0 0 20px}
+.splash .go{font-size:24px;padding:16px 34px;background:var(--red);box-shadow:0 6px 0 #b52626;animation:pulse 1.2s ease-in-out infinite}
+.splash .skip{display:block;margin:16px auto 0;background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:15px}
+.splash .em{font-size:34px;letter-spacing:6px;margin-top:10px}
+
+/* ===== songs player (official YouTube embeds) ===== */
+.player{position:fixed;bottom:14px;inset-inline-end:12px;z-index:31;background:#fff;border:3px solid var(--purple);border-radius:22px;box-shadow:0 8px 24px #0003;overflow:hidden;width:214px}
+.player .vid{width:208px;height:200px;background:#000}
+.player .vid iframe{width:208px;height:200px;display:block}
+.player .ctl{display:flex;align-items:center;gap:6px;padding:6px}
 .player button{border:0;cursor:pointer;font:inherit;background:none;padding:0}
-.player .pb{width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font-size:20px;display:grid;place-items:center;flex:0 0 auto}
+.player .pb{width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;font-size:18px;display:grid;place-items:center;flex:0 0 auto}
 .player .sm{width:32px;height:32px;border-radius:50%;background:#f1ecff;color:var(--purple);font-size:15px;display:grid;place-items:center;flex:0 0 auto}
-.player .tt{font-weight:700;font-size:14px;color:var(--purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;text-align:start}
+.player .tt{font-weight:700;font-size:13px;color:var(--purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:start;min-width:0}
 .player.on .pb{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.player.hint{animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.plist{position:fixed;bottom:76px;inset-inline-end:14px;z-index:32;background:#fff;border:3px solid var(--purple);border-radius:20px;padding:8px;width:260px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003;display:none}
+.player.mini{width:auto;border-radius:999px}
+.player.mini .vid{position:absolute;left:-9999px;width:208px;height:200px}
+.player.mini .x{display:none}
+.player:not(.mini) .open{display:none}
+.player.mini .tt{max-width:90px}
+.plist{position:fixed;bottom:80px;inset-inline-end:12px;z-index:32;background:#fff;border:3px solid var(--purple);border-radius:20px;padding:8px;width:250px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003;display:none}
+.player:not(.mini) ~ .plist{bottom:268px}
 .plist.open{display:block;animation:popIn .3s both}
 .plist b{display:block;padding:4px 8px 8px;color:var(--purple)}
 .plist button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;cursor:pointer}
 .plist button:hover{background:#f6f2ff}.plist button.cur{background:var(--purple);color:#fff}
 .note{position:fixed;pointer-events:none;z-index:30;font-size:20px;color:var(--purple);animation:noteUp 2.2s ease-out forwards}
 @keyframes noteUp{to{transform:translate(var(--dx),-140px) rotate(var(--r));opacity:0}}
-@media(max-width:520px){.player .tt{max-width:70px}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card.pre{opacity:1;transform:none}.floaties{display:none}}
 </style>
 </head>
@@ -205,11 +222,26 @@ main,header,section,footer{position:relative}
 
 <div class="floaties" aria-hidden="true" id="floaties"></div>
 
-<div class="player hint" id="player" aria-label="مشغّل الأغاني">
-  <button class="sm" id="pPrev" aria-label="الأغنية اللي فاتت">⏭</button>
-  <button class="pb" id="pPlay" aria-label="تشغيل">▶</button>
-  <button class="sm" id="pNext" aria-label="الأغنية اللي بعدها">⏮</button>
-  <button class="tt" id="pTitle" aria-label="قائمة الأغاني">🎵 أغاني</button>
+<div class="splash" id="splash" role="dialog" aria-label="أهلاً بيك">
+  <div class="box">
+    <img src="p35.jpg" alt="Playhouse">
+    <h2>أهلاً بيك في بيت الألعاب 🎈</h2>
+    <p>ادخل واتفرّج على ألعابنا وطفلك بيسمع أحلى أغاني 🎵</p>
+    <button class="btn go" id="goBtn">▶ يلا نلعب ونغني</button>
+    <button class="skip" id="skipBtn">ادخل من غير أغاني</button>
+    <div class="em" aria-hidden="true">🧸🎵🌈</div>
+  </div>
+</div>
+
+<div class="player mini" id="player" aria-label="مشغّل الأغاني">
+  <div class="vid"><div id="yt"></div></div>
+  <div class="ctl">
+    <button class="sm" id="pPrev" aria-label="الأغنية اللي فاتت">⏭</button>
+    <button class="pb" id="pPlay" aria-label="تشغيل">▶</button>
+    <button class="sm" id="pNext" aria-label="الأغنية اللي بعدها">⏮</button>
+    <button class="tt" id="pTitle" aria-label="قائمة الأغاني">🎵 أغاني</button>
+    <button class="sm x" id="pMin" aria-label="اقفل الأغاني">✕</button>
+  </div>
 </div>
 <div class="plist" id="plist"></div>
 
@@ -316,55 +348,50 @@ function burst(x,y){ if(RM) return; const em=["⭐","🎈","💛","✨","🧸","
     document.body.appendChild(s);setTimeout(()=>s.remove(),950);} }
 document.addEventListener("click",e=>{const b=e.target.closest(".btn,.chip");if(b)burst(e.clientX,e.clientY);});
 
-// ===== kids music box (public-domain nursery melodies, synthesized live, no audio files) =====
+// ===== kids songs: official YouTube uploads (embedding allowed by the channels) =====
 const SONGS=[
- {t:"⭐ تلألأ يا نجم",bpm:110,m:"C C G G A A G*2 F F E E D D C*2 G G F F E E D*2 G G F F E E D*2 C C G G A A G*2 F F E E D D C*2"},
- {t:"🎂 سنة حلوة يا جميل",bpm:100,m:"G3*.75 G3*.25 A3 G3 C E*2 G3*.75 G3*.25 A3 G3 D C*2 G3*.75 G3*.25 G A E C B3 A3*2 F*.75 F*.25 E C D C*3"},
- {t:"🐄 مزرعة العم ماكدونالد",bpm:130,m:"G G G D E E D*2 B B A A G*3 R D G G G D E E D*2 B B A A G*3 R D G G G D G G G*2 G G G G G*2 G G G D E E D*2 B B A A G*4"},
- {t:"🐑 ماري والخروف الصغير",bpm:120,m:"E D C D E E E*2 D D D*2 E G G*2 E D C D E E E E D D E D C*4"},
- {t:"🔔 فرير جاك",bpm:120,m:"C D E C C D E C E F G*2 E F G*2 G*.5 A*.5 G*.5 F*.5 E C G*.5 A*.5 G*.5 F*.5 E C C G3 C*2 C G3 C*2"},
- {t:"🚌 عجلات الأتوبيس",bpm:125,m:"C F*.5 F*.5 F F A C5 A F*2 G E C*2 C5 A F*2 C F*.5 F*.5 F F A C5 A F*2 G*2 C*2 F*3"},
- {t:"🕷️ العنكبوت الصغير",bpm:120,m:"G3*.5 C C*.5 C D*.5 E*1.5 E E*.5 D C*.5 D E*.5 C*3 E*1.5 E F*.5 G*3 F E*.5 F G*.5 E*3 C*1.5 C D*.5 E*3 D C*.5 D E*.5 C*1.5 G3*1.5 G3 C*.5 C C*.5 D E*.5 E*1.5 E E*.5 D C*.5 D E*.5 C*3"},
- {t:"🌉 كوبري لندن",bpm:120,m:"G*1.5 A*.5 G F E F G*2 D E F*2 E F G*2 G*1.5 A*.5 G F E F G*2 D*2 G*2 E C*3"},
- {t:"🚣 جدّف جدّف بالقارب",bpm:110,m:"C*1.5 C*1.5 C D*.5 E*1.5 E D*.5 E F*.5 G*3 C5*.5 C5*.5 C5*.5 G*.5 G*.5 G*.5 E*.5 E*.5 E*.5 C*.5 C*.5 C*.5 G F*.5 E D*.5 C*3"},
- {t:"🔔 جينجل بيلز",bpm:140,m:"E E E*2 E E E*2 E G C*1.5 D*.5 E*4 F F F*1.5 F*.5 F E E E*.5 E*.5 E D D E D*2 G*2 E E E*2 E E E*2 E G C*1.5 D*.5 E*4 F F F*1.5 F*.5 F E E E*.5 E*.5 G G F D C*4"},
- {t:"🌙 تهويدة النوم (برامز)",bpm:90,m:"E*.5 E*.5 G*2 E*.5 E*.5 G*2 E*.5 G*.5 C5 B*1.5 A*.5 A G D*.5 E*.5 F*2 D*.5 E*.5 F*2 D*.5 F*.5 B*.5 A*.5 G B C5*2 C*.5 C*.5 C5*2 A*.5 F*.5 G*2 E*.5 C*.5 F G A G*2 C*.5 C*.5 C5*2 A*.5 F*.5 G*2 E*.5 C*.5 F E D C*3"}
+ {id:"5wnNBQAkc-A",t:"👶 ماما جابت بيبي"},
+ {id:"BFO_wz3nlIs",t:"🦈 بيبي شارك"},
+ {id:"NxAvriQWl6E",t:"🐥 هالصيصان"},
+ {id:"GZCofNw5U60",t:"🦷 أسناني واوا"},
+ {id:"YlAvngCw-ag",t:"🍎 هيلا يا رمانة"},
+ {id:"j2g8Z0xd7M4",t:"🦷 يا بابا أسناني"},
+ {id:"1MnmrSZ5ZVY",t:"🙈 غميضة"},
+ {id:"nO4C9G85L-8",t:"💈 أحلى حلاق"},
+ {id:"WXGoO733YgA",t:"🎉 هلا باللي هلّو"},
+ {id:"tvESDWfIKyg",t:"😁 سنّو عم يطلع"},
+ {id:"pde4d5I9RUo",t:"🌙 صار وقت النوم"}
 ];
-const SEMI={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2};
-function parse(m){return m.trim().split(/\s+/).map(tok=>{const[n,d]=tok.split("*");const len=d?parseFloat(d):1;
-  if(n==="R")return{f:0,len};const mm=n.match(/^([A-G])(#?)(\d?)$/);const oct=mm[3]?+mm[3]:4;
-  return{f:440*Math.pow(2,(SEMI[mm[1]]+(mm[2]?1:0)+(oct-4)*12)/12),len};});}
-let ctx=null,master=null,song=0,notes=[],ni=0,nextT=0,timer=null,playing=false;
-const player=document.getElementById("player"),pPlay=document.getElementById("pPlay"),pTitle=document.getElementById("pTitle"),plist=document.getElementById("plist");
-function tone(f,t,dur){ // soft music-box voice + octave sparkle
-  [[f,"triangle",.32],[f*2,"sine",.08]].forEach(([fr,type,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=fr;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,dur*1.6));
-    o.connect(g).connect(master);o.start(t);o.stop(t+Math.max(.4,dur*1.7));});}
-function loadSong(i){song=(i+SONGS.length)%SONGS.length;notes=parse(SONGS[song].m);ni=0;pTitle.textContent=SONGS[song].t;renderList();}
-function tick(){const beat=60/SONGS[song].bpm;
-  while(nextT<ctx.currentTime+.25){
-    if(ni>=notes.length){loadSong(song+1);nextT+=1.2;continue;}
-    const n=notes[ni++],dur=n.len*beat; if(n.f)tone(n.f,nextT,dur); nextT+=dur; }}
-function play(){ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
-  if(master){master.disconnect();} master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
-  ctx.resume(); nextT=ctx.currentTime+.08; clearInterval(timer); timer=setInterval(tick,30); tick();
-  playing=true; player.classList.add("on"); player.classList.remove("hint"); pPlay.textContent="⏸"; pPlay.setAttribute("aria-label","إيقاف"); localStorage.setItem("ph_music","on"); }
-function stop(){ playing=false; clearInterval(timer); if(master){master.gain.setTargetAtTime(0,ctx.currentTime,.05);}
-  player.classList.remove("on"); pPlay.textContent="▶"; pPlay.setAttribute("aria-label","تشغيل"); localStorage.setItem("ph_music","off"); }
-function jump(i){ loadSong(i); if(playing||true) play(); }
+let yt=null,ytReady=false,song=0,playing=false,wantSound=false;
+const player=document.getElementById("player"),pPlay=document.getElementById("pPlay"),pTitle=document.getElementById("pTitle"),plist=document.getElementById("plist"),splash=document.getElementById("splash");
+// load the YouTube player right away (muted) so the song is ready the moment the visitor taps
+const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady=()=>{ yt=new YT.Player("yt",{width:208,height:200,videoId:SONGS[0].id,
+  playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,modestbranding:1,controls:1},
+  events:{onReady:()=>{ytReady=true; yt.mute(); yt.playVideo(); if(wantSound) sound();},
+    onStateChange:e=>{ if(e.data===YT.PlayerState.ENDED) jump(song+1);
+      if(e.data===YT.PlayerState.PLAYING){playing=true;ui();} if(e.data===YT.PlayerState.PAUSED){playing=false;ui();} },
+    onError:()=>jump(song+1)}}); };
+function ui(){ const live=ytReady&&playing&&!yt.isMuted(); player.classList.toggle("on",live); pPlay.textContent=live?"⏸":"▶"; pTitle.textContent=SONGS[song].t; renderList(); }
+let firstSound=true;
+function sound(){ wantSound=true; if(!ytReady) return; if(firstSound){firstSound=false; yt.seekTo(0,true);} yt.unMute(); yt.setVolume(80); yt.playVideo(); player.classList.remove("mini"); localStorage.setItem("ph_music","on"); ui(); }
+function pause(){ if(ytReady){yt.pauseVideo();} playing=false; ui(); }
+function jump(i){ song=(i+SONGS.length)%SONGS.length; if(ytReady){ yt.loadVideoById(SONGS[song].id); if(wantSound){yt.unMute();player.classList.remove("mini");} } ui(); }
 function renderList(){ plist.innerHTML="<b>🎶 اختار الأغنية</b>"+SONGS.map((s,k)=>`<button data-k="${k}" class="${k===song?"cur":""}">${s.t}</button>`).join(""); }
-pPlay.onclick=e=>{e.stopPropagation(); playing?stop():play();};
-document.getElementById("pNext").onclick=e=>{e.stopPropagation(); jump(song+1);};
-document.getElementById("pPrev").onclick=e=>{e.stopPropagation(); jump(song-1);};
+pPlay.onclick=e=>{e.stopPropagation(); (playing&&ytReady&&!yt.isMuted())?pause():sound();};
+document.getElementById("pNext").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song+1);};
+document.getElementById("pPrev").onclick=e=>{e.stopPropagation(); wantSound=true; jump(song-1);};
+document.getElementById("pMin").onclick=e=>{e.stopPropagation(); pause(); wantSound=false; player.classList.add("mini"); localStorage.setItem("ph_music","off");};
 pTitle.onclick=e=>{e.stopPropagation(); plist.classList.toggle("open");};
-plist.onclick=e=>{const b=e.target.closest("button[data-k]"); if(b){jump(+b.dataset.k); plist.classList.remove("open");}};
+plist.onclick=e=>{const b=e.target.closest("button[data-k]"); if(b){wantSound=true; jump(+b.dataset.k); plist.classList.remove("open");}};
 document.addEventListener("click",e=>{ if(!e.target.closest("#plist,#player")) plist.classList.remove("open"); });
-loadSong(0); pTitle.textContent="🎵 أغاني";
-// browsers only allow sound after the first tap: start music on the first touch, unless the visitor turned it off before
-const autoStart=e=>{ if(e.target.closest("#player,#plist")) return; if(localStorage.getItem("ph_music")!=="off" && !playing){ pTitle.textContent=SONGS[song].t; play(); }
-  ["pointerdown","keydown"].forEach(ev=>document.removeEventListener(ev,autoStart,true)); };
-["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,autoStart,true));
-setInterval(()=>{ if(!playing||RM||document.hidden) return; const r=pPlay.getBoundingClientRect(),s=document.createElement("span");
+renderList(); pTitle.textContent=SONGS[0].t;
+// welcome screen: browsers only allow sound after one tap, so the first tap here starts the songs instantly
+function closeSplash(){ splash.classList.add("hide"); setTimeout(()=>splash.remove(),400); }
+document.getElementById("goBtn").onclick=()=>{ sound(); closeSplash(); };
+document.getElementById("skipBtn").onclick=()=>{ wantSound=false; if(ytReady) yt.pauseVideo(); localStorage.setItem("ph_music","off"); closeSplash(); };
+if(location.hash.match(/^#p[0-9]+$/)) closeSplash(); // product links from WhatsApp open straight on the toy
+setInterval(()=>{ if(!playing||!ytReady||yt.isMuted()||RM||document.hidden) return; const r=pPlay.getBoundingClientRect(),s=document.createElement("span");
   s.className="note"; s.textContent=["♪","♫","♬","🎵"][Math.random()*4|0]; s.style.left=(r.left+10)+"px"; s.style.top=(r.top-6)+"px";
   s.style.setProperty("--dx",(Math.random()*60-30)+"px"); s.style.setProperty("--r",(Math.random()*60-30)+"deg");
   document.body.appendChild(s); setTimeout(()=>s.remove(),2300); },700);
