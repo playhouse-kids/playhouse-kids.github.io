@@ -104,6 +104,53 @@ footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
 .card .duo{display:flex;gap:6px}.card .duo .btn{flex:1;padding:8px 6px}
 footer .btn.wa{background:#25d366;color:#fff}
 .empty{text-align:center;color:var(--muted);padding:30px}
+/* ===== animations ===== */
+main,header,section,footer{position:relative}
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.floaties span{position:absolute;bottom:-60px;font-size:30px;opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0) rotate(0)}50%{transform:translateY(-55vh) translateX(25px) rotate(15deg)}100%{transform:translateY(-115vh) translateX(-15px) rotate(-10deg)}}
+.hero-text h1 span{display:inline-block;animation:hop 2.4s ease-in-out infinite}
+.hero-text h1 .c2{animation-delay:.25s}.hero-text h1 .c3{animation-delay:.5s}
+@keyframes hop{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-12px) rotate(-3deg)}40%{transform:translateY(0) rotate(2deg)}}
+.hero-box{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.perk{animation:bob 3s ease-in-out infinite}
+.perk:nth-child(2){animation-delay:.4s}.perk:nth-child(3){animation-delay:.8s}.perk:nth-child(4){animation-delay:1.2s}
+.brand img{animation:spinPop 6s ease-in-out infinite}
+@keyframes spinPop{0%,85%,100%{transform:rotate(0) scale(1)}90%{transform:rotate(-12deg) scale(1.08)}95%{transform:rotate(10deg) scale(1.08)}}
+.card.pre{opacity:0;transform:translateY(30px) scale(.92)}
+.card.pop{animation:popIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.card:hover .pic img{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+.why-item .ic{display:inline-block;animation:hop 3s ease-in-out infinite}
+.why-item:nth-child(2) .ic{animation-delay:.3s}.why-item:nth-child(3) .ic{animation-delay:.6s}.why-item:nth-child(4) .ic{animation-delay:.9s}
+.fab .btn.wa{position:relative}
+.fab .btn.wa::after{content:"";position:absolute;inset:0;border-radius:999px;border:3px solid #25d366;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.chip{transition:transform .15s}.chip:hover{transform:scale(1.07)}
+.burst{position:fixed;pointer-events:none;z-index:99;font-size:22px;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+
+/* ===== music player ===== */
+.player{position:fixed;bottom:18px;inset-inline-end:14px;z-index:31;display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--purple);border-radius:999px;padding:5px 7px;box-shadow:0 6px 18px #0003;max-width:calc(100vw - 180px)}
+.player button{border:0;cursor:pointer;font:inherit;background:none;padding:0}
+.player .pb{width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font-size:20px;display:grid;place-items:center;flex:0 0 auto}
+.player .sm{width:32px;height:32px;border-radius:50%;background:#f1ecff;color:var(--purple);font-size:15px;display:grid;place-items:center;flex:0 0 auto}
+.player .tt{font-weight:700;font-size:14px;color:var(--purple);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;text-align:start}
+.player.on .pb{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.player.hint{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.plist{position:fixed;bottom:76px;inset-inline-end:14px;z-index:32;background:#fff;border:3px solid var(--purple);border-radius:20px;padding:8px;width:260px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003;display:none}
+.plist.open{display:block;animation:popIn .3s both}
+.plist b{display:block;padding:4px 8px 8px;color:var(--purple)}
+.plist button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:15px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.plist button:hover{background:#f6f2ff}.plist button.cur{background:var(--purple);color:#fff}
+.note{position:fixed;pointer-events:none;z-index:30;font-size:20px;color:var(--purple);animation:noteUp 2.2s ease-out forwards}
+@keyframes noteUp{to{transform:translate(var(--dx),-140px) rotate(var(--r));opacity:0}}
+@media(max-width:520px){.player .tt{max-width:70px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card.pre{opacity:1;transform:none}.floaties{display:none}}
 </style>
 </head>
 <body>
@@ -155,6 +202,16 @@ footer .btn.wa{background:#25d366;color:#fff}
 </footer>
 
 <div class="fab"><a class="btn wa" href="#" data-wa>🟢 واتساب</a><a class="btn" href="tel:01064767262">📞 اتصل بينا</a></div>
+
+<div class="floaties" aria-hidden="true" id="floaties"></div>
+
+<div class="player hint" id="player" aria-label="مشغّل الأغاني">
+  <button class="sm" id="pPrev" aria-label="الأغنية اللي فاتت">⏭</button>
+  <button class="pb" id="pPlay" aria-label="تشغيل">▶</button>
+  <button class="sm" id="pNext" aria-label="الأغنية اللي بعدها">⏮</button>
+  <button class="tt" id="pTitle" aria-label="قائمة الأغاني">🎵 أغاني</button>
+</div>
+<div class="plist" id="plist"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet" id="sheet"></div>
@@ -218,6 +275,7 @@ function renderGrid(){
       <div class="body"><span class="tag">${cat.n}</span><h3>${p.n}</h3><p>${p.d}</p>
       <div class="duo" onclick="event.stopPropagation()"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 واتساب</a><a class="btn" href="${TEL}">📞 اتصل</a></div></div>
     </article>`}).join("") : `<div class="empty">مفيش ألعاب هنا لسه</div>`;
+  revealCards();
 }
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderGrid();});
 grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openP(+c.dataset.i);});
@@ -238,6 +296,79 @@ modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))m
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open");});
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
 {const m=location.hash.match(/^#p([0-9]+)$/);if(m&&P.some(x=>x.i===+m[1]))openP(+m[1]);}
+// ===== animations =====
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function floaties(){
+  if(RM) return;
+  const box=document.getElementById("floaties"), em=["🎈","⭐","🫧","🧸","🌈","☁️","🎈","🧩","⭐","🪁","🫧","🎨"];
+  em.forEach((e,k)=>{const s=document.createElement("span");s.textContent=e;
+    s.style.left=(4+k*8+Math.random()*4)+"%";s.style.animationDuration=(14+Math.random()*12)+"s";
+    s.style.animationDelay=(-Math.random()*20)+"s";s.style.fontSize=(22+Math.random()*20)+"px";box.appendChild(s);});
+})();
+const io = ("IntersectionObserver" in window && !RM) ? new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){const c=e.target;c.style.animationDelay=(c.dataset.k%4)*80+"ms";c.classList.remove("pre");c.classList.add("pop");io.unobserve(c);}
+}),{threshold:.12}) : null;
+function revealCards(){ if(!io) return; grid.querySelectorAll(".card").forEach((c,k)=>{c.dataset.k=k;c.classList.add("pre");io.observe(c);}); }
+function burst(x,y){ if(RM) return; const em=["⭐","🎈","💛","✨","🧸","💙"];
+  for(let k=0;k<10;k++){const s=document.createElement("span");s.className="burst";s.textContent=em[k%em.length];
+    s.style.left=x+"px";s.style.top=y+"px";const a=Math.random()*Math.PI*2,d=50+Math.random()*70;
+    s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");s.style.setProperty("--r",(Math.random()*360)+"deg");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950);} }
+document.addEventListener("click",e=>{const b=e.target.closest(".btn,.chip");if(b)burst(e.clientX,e.clientY);});
+
+// ===== kids music box (public-domain nursery melodies, synthesized live, no audio files) =====
+const SONGS=[
+ {t:"⭐ تلألأ يا نجم",bpm:110,m:"C C G G A A G*2 F F E E D D C*2 G G F F E E D*2 G G F F E E D*2 C C G G A A G*2 F F E E D D C*2"},
+ {t:"🎂 سنة حلوة يا جميل",bpm:100,m:"G3*.75 G3*.25 A3 G3 C E*2 G3*.75 G3*.25 A3 G3 D C*2 G3*.75 G3*.25 G A E C B3 A3*2 F*.75 F*.25 E C D C*3"},
+ {t:"🐄 مزرعة العم ماكدونالد",bpm:130,m:"G G G D E E D*2 B B A A G*3 R D G G G D E E D*2 B B A A G*3 R D G G G D G G G*2 G G G G G*2 G G G D E E D*2 B B A A G*4"},
+ {t:"🐑 ماري والخروف الصغير",bpm:120,m:"E D C D E E E*2 D D D*2 E G G*2 E D C D E E E E D D E D C*4"},
+ {t:"🔔 فرير جاك",bpm:120,m:"C D E C C D E C E F G*2 E F G*2 G*.5 A*.5 G*.5 F*.5 E C G*.5 A*.5 G*.5 F*.5 E C C G3 C*2 C G3 C*2"},
+ {t:"🚌 عجلات الأتوبيس",bpm:125,m:"C F*.5 F*.5 F F A C5 A F*2 G E C*2 C5 A F*2 C F*.5 F*.5 F F A C5 A F*2 G*2 C*2 F*3"},
+ {t:"🕷️ العنكبوت الصغير",bpm:120,m:"G3*.5 C C*.5 C D*.5 E*1.5 E E*.5 D C*.5 D E*.5 C*3 E*1.5 E F*.5 G*3 F E*.5 F G*.5 E*3 C*1.5 C D*.5 E*3 D C*.5 D E*.5 C*1.5 G3*1.5 G3 C*.5 C C*.5 D E*.5 E*1.5 E E*.5 D C*.5 D E*.5 C*3"},
+ {t:"🌉 كوبري لندن",bpm:120,m:"G*1.5 A*.5 G F E F G*2 D E F*2 E F G*2 G*1.5 A*.5 G F E F G*2 D*2 G*2 E C*3"},
+ {t:"🚣 جدّف جدّف بالقارب",bpm:110,m:"C*1.5 C*1.5 C D*.5 E*1.5 E D*.5 E F*.5 G*3 C5*.5 C5*.5 C5*.5 G*.5 G*.5 G*.5 E*.5 E*.5 E*.5 C*.5 C*.5 C*.5 G F*.5 E D*.5 C*3"},
+ {t:"🔔 جينجل بيلز",bpm:140,m:"E E E*2 E E E*2 E G C*1.5 D*.5 E*4 F F F*1.5 F*.5 F E E E*.5 E*.5 E D D E D*2 G*2 E E E*2 E E E*2 E G C*1.5 D*.5 E*4 F F F*1.5 F*.5 F E E E*.5 E*.5 G G F D C*4"},
+ {t:"🌙 تهويدة النوم (برامز)",bpm:90,m:"E*.5 E*.5 G*2 E*.5 E*.5 G*2 E*.5 G*.5 C5 B*1.5 A*.5 A G D*.5 E*.5 F*2 D*.5 E*.5 F*2 D*.5 F*.5 B*.5 A*.5 G B C5*2 C*.5 C*.5 C5*2 A*.5 F*.5 G*2 E*.5 C*.5 F G A G*2 C*.5 C*.5 C5*2 A*.5 F*.5 G*2 E*.5 C*.5 F E D C*3"}
+];
+const SEMI={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2};
+function parse(m){return m.trim().split(/\s+/).map(tok=>{const[n,d]=tok.split("*");const len=d?parseFloat(d):1;
+  if(n==="R")return{f:0,len};const mm=n.match(/^([A-G])(#?)(\d?)$/);const oct=mm[3]?+mm[3]:4;
+  return{f:440*Math.pow(2,(SEMI[mm[1]]+(mm[2]?1:0)+(oct-4)*12)/12),len};});}
+let ctx=null,master=null,song=0,notes=[],ni=0,nextT=0,timer=null,playing=false;
+const player=document.getElementById("player"),pPlay=document.getElementById("pPlay"),pTitle=document.getElementById("pTitle"),plist=document.getElementById("plist");
+function tone(f,t,dur){ // soft music-box voice + octave sparkle
+  [[f,"triangle",.32],[f*2,"sine",.08]].forEach(([fr,type,v])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=fr;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,dur*1.6));
+    o.connect(g).connect(master);o.start(t);o.stop(t+Math.max(.4,dur*1.7));});}
+function loadSong(i){song=(i+SONGS.length)%SONGS.length;notes=parse(SONGS[song].m);ni=0;pTitle.textContent=SONGS[song].t;renderList();}
+function tick(){const beat=60/SONGS[song].bpm;
+  while(nextT<ctx.currentTime+.25){
+    if(ni>=notes.length){loadSong(song+1);nextT+=1.2;continue;}
+    const n=notes[ni++],dur=n.len*beat; if(n.f)tone(n.f,nextT,dur); nextT+=dur; }}
+function play(){ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
+  if(master){master.disconnect();} master=ctx.createGain();master.gain.value=.5;master.connect(ctx.destination);
+  ctx.resume(); nextT=ctx.currentTime+.08; clearInterval(timer); timer=setInterval(tick,30); tick();
+  playing=true; player.classList.add("on"); player.classList.remove("hint"); pPlay.textContent="⏸"; pPlay.setAttribute("aria-label","إيقاف"); localStorage.setItem("ph_music","on"); }
+function stop(){ playing=false; clearInterval(timer); if(master){master.gain.setTargetAtTime(0,ctx.currentTime,.05);}
+  player.classList.remove("on"); pPlay.textContent="▶"; pPlay.setAttribute("aria-label","تشغيل"); localStorage.setItem("ph_music","off"); }
+function jump(i){ loadSong(i); if(playing||true) play(); }
+function renderList(){ plist.innerHTML="<b>🎶 اختار الأغنية</b>"+SONGS.map((s,k)=>`<button data-k="${k}" class="${k===song?"cur":""}">${s.t}</button>`).join(""); }
+pPlay.onclick=e=>{e.stopPropagation(); playing?stop():play();};
+document.getElementById("pNext").onclick=e=>{e.stopPropagation(); jump(song+1);};
+document.getElementById("pPrev").onclick=e=>{e.stopPropagation(); jump(song-1);};
+pTitle.onclick=e=>{e.stopPropagation(); plist.classList.toggle("open");};
+plist.onclick=e=>{const b=e.target.closest("button[data-k]"); if(b){jump(+b.dataset.k); plist.classList.remove("open");}};
+document.addEventListener("click",e=>{ if(!e.target.closest("#plist,#player")) plist.classList.remove("open"); });
+loadSong(0); pTitle.textContent="🎵 أغاني";
+// browsers only allow sound after the first tap: start music on the first touch, unless the visitor turned it off before
+const autoStart=e=>{ if(e.target.closest("#player,#plist")) return; if(localStorage.getItem("ph_music")!=="off" && !playing){ pTitle.textContent=SONGS[song].t; play(); }
+  ["pointerdown","keydown"].forEach(ev=>document.removeEventListener(ev,autoStart,true)); };
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,autoStart,true));
+setInterval(()=>{ if(!playing||RM||document.hidden) return; const r=pPlay.getBoundingClientRect(),s=document.createElement("span");
+  s.className="note"; s.textContent=["♪","♫","♬","🎵"][Math.random()*4|0]; s.style.left=(r.left+10)+"px"; s.style.top=(r.top-6)+"px";
+  s.style.setProperty("--dx",(Math.random()*60-30)+"px"); s.style.setProperty("--r",(Math.random()*60-30)+"deg");
+  document.body.appendChild(s); setTimeout(()=>s.remove(),2300); },700);
+
 renderChips();renderGrid();
 </script>
 </body>
