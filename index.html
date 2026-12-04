@@ -237,7 +237,7 @@ function openP(i){
 modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))modal.classList.remove("open");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open");});
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
-{const m=location.hash.match(/^#p(d+)$/);if(m&&P.some(x=>x.i===+m[1]))openP(+m[1]);}
+{const m=location.hash.match(/^#p([0-9]+)$/);if(m&&P.some(x=>x.i===+m[1]))openP(+m[1]);}
 renderChips();renderGrid();
 </script>
 </body>
