@@ -102,6 +102,11 @@ footer .btn{background:#fff;color:var(--blue);box-shadow:0 4px 0 #ffffff66}
 .fab .btn{border-radius:999px;box-shadow:0 6px 18px #0004}
 .btn.wa{background:#25d366;box-shadow:0 4px 0 #128c4a}
 .card .duo{display:flex;gap:6px}.card .duo .btn{flex:1;padding:8px 6px}
+.btn.play{background:var(--purple);box-shadow:0 4px 0 #5b34c4}.card .btn.play{width:100%;justify-content:center}
+.play{max-width:1150px;margin:36px auto;padding:0 16px;text-align:center}.play h2{font-size:32px;margin:0 0 4px}.play>p{color:var(--muted);margin:0 0 14px;font-size:17px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(min-width:700px){.ggrid{grid-template-columns:repeat(5,1fr)}}@media(min-width:1000px){.ggrid{grid-template-columns:repeat(7,1fr)}}
+.gt{background:#fff;border:3px solid var(--purple);border-radius:18px;padding:6px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 5px 0 #5b34c4;transition:transform .15s}.gt:hover{transform:translateY(-3px) rotate(1deg)}
+.gt img{width:100%;aspect-ratio:1;object-fit:contain}.gt b{font-size:13px;line-height:1.25;color:var(--ink)}.gt span{font-size:13px;font-weight:700;color:var(--purple)}
 footer .btn.wa{background:#25d366;color:#fff}
 .empty{text-align:center;color:var(--muted);padding:30px}
 /* ===== animations ===== */
@@ -200,6 +205,12 @@ main,header,section,footer{position:relative}
   <h2>🎁 ألعابنا</h2>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
+</section>
+
+<section class="play" id="play">
+  <h2>🎮 العب أونلاين</h2>
+  <p>لعبة لكل منتج.. جرّبها على الموبايل أو الكمبيوتر، ولو عجبتك اطلبها!</p>
+  <div class="ggrid" id="ggrid"></div>
 </section>
 
 <section class="why">
@@ -305,7 +316,8 @@ function renderGrid(){
     return `<article class="card" style="--accent:${cat.c}" data-i="${p.i}">
       <div class="pic"><img loading="lazy" src="p${p.i}.jpg" alt="${p.n}"></div>
       <div class="body"><span class="tag">${cat.n}</span><h3>${p.n}</h3><p>${p.d}</p>
-      <div class="duo" onclick="event.stopPropagation()"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 واتساب</a><a class="btn" href="${TEL}">📞 اتصل</a></div></div>
+      <div class="duo" onclick="event.stopPropagation()"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 واتساب</a><a class="btn" href="${TEL}">📞 اتصل</a></div>
+      <button class="btn play" data-g="${p.i}" onclick="event.stopPropagation()">🎮 العبها أونلاين</button></div>
     </article>`}).join("") : `<div class="empty">مفيش ألعاب هنا لسه</div>`;
   revealCards();
 }
@@ -320,12 +332,19 @@ function openP(i){
     <div class="info"><span class="tag" style="background:${cat.c};color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px">${cat.n}</span>
       <h3>${p.n}</h3><p style="font-size:18px;color:var(--muted);margin:0">${p.d}</p>
       <ul>${p.f.map(x=>`<li>✅ ${x}</li>`).join("")}</ul>
-      <div class="actions"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 اطلبها واتساب</a><a class="btn" href="${TEL}">📞 اتصل ${PHONE}</a></div>
+      <div class="actions"><a class="btn wa" href="${waProduct(p)}" target="_blank" rel="noopener">🟢 اطلبها واتساب</a><a class="btn" href="${TEL}">📞 اتصل ${PHONE}</a><button class="btn play" data-g="${p.i}">🎮 العبها أونلاين</button></div>
     </div>`;
   modal.classList.add("open");
 }
 modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".x"))modal.classList.remove("open");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open");});
+// ===== online games: games.js loads only when a game is opened =====
+window.PH={P,waProduct,TEL,PHONE,img:i=>"p"+i+".jpg"};
+function playGame(i){ modal.classList.remove("open"); if(window.PHG) return PHG.open(i);
+  const s=document.createElement("script"); s.src="games.js?v=1"; s.onload=()=>PHG.open(i); s.onerror=()=>alert("حصلت مشكلة في تحميل اللعبة، جرّب تاني"); document.head.appendChild(s); }
+document.getElementById("ggrid").innerHTML=P.map(p=>`<button class="gt" data-g="${p.i}"><img loading="lazy" src="p${p.i}.jpg" alt=""><b>${p.n}</b><span>🎮 العب</span></button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(b){e.preventDefault(); e.stopPropagation(); playGame(+b.dataset.g);}},true);
+{const m=location.hash.match(/^#g([0-9]+)$/);if(m&&P.some(x=>x.i===+m[1]))playGame(+m[1]);}
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink("أهلاً، عايز أعرف الألعاب المتاحة");a.target="_blank";a.rel="noopener";});
 {const m=location.hash.match(/^#p([0-9]+)$/);if(m&&P.some(x=>x.i===+m[1]))openP(+m[1]);}
 // ===== animations =====
@@ -397,7 +416,7 @@ renderList(); pTitle.textContent=SONGS[0].t;
 function closeSplash(){ splash.classList.add("hide"); setTimeout(()=>splash.remove(),400); }
 document.getElementById("goBtn").onclick=()=>{ sound(); closeSplash(); };
 document.getElementById("skipBtn").onclick=()=>{ wantSound=false; if(ytReady) yt.pauseVideo(); localStorage.setItem("ph_music","off"); closeSplash(); };
-if(location.hash.match(/^#p[0-9]+$/)) closeSplash(); // product links from WhatsApp open straight on the toy
+if(location.hash.match(/^#[pg][0-9]+$/)) closeSplash(); // product links from WhatsApp open straight on the toy
 setInterval(()=>{ if(!playing||!ytReady||yt.isMuted()||RM||document.hidden) return; const r=pPlay.getBoundingClientRect(),s=document.createElement("span");
   s.className="note"; s.textContent=["♪","♫","♬","🎵"][Math.random()*4|0]; s.style.left=(r.left+10)+"px"; s.style.top=(r.top-6)+"px";
   s.style.setProperty("--dx",(Math.random()*60-30)+"px"); s.style.setProperty("--r",(Math.random()*60-30)+"deg");
