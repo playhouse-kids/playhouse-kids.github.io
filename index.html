@@ -341,7 +341,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remo
 // ===== online games: games.js loads only when a game is opened =====
 window.PH={P,waProduct,TEL,PHONE,img:i=>"p"+i+".jpg"};
 function playGame(i){ modal.classList.remove("open"); if(window.PHG) return PHG.open(i);
-  const s=document.createElement("script"); s.src="games.js?v=1"; s.onload=()=>PHG.open(i); s.onerror=()=>alert("حصلت مشكلة في تحميل اللعبة، جرّب تاني"); document.head.appendChild(s); }
+  const s=document.createElement("script"); s.src="games.js?v=2"; s.onload=()=>PHG.open(i); s.onerror=()=>alert("حصلت مشكلة في تحميل اللعبة، جرّب تاني"); document.head.appendChild(s); }
 document.getElementById("ggrid").innerHTML=P.map(p=>`<button class="gt" data-g="${p.i}"><img loading="lazy" src="p${p.i}.jpg" alt=""><b>${p.n}</b><span>🎮 العب</span></button>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g]"); if(b){e.preventDefault(); e.stopPropagation(); playGame(+b.dataset.g);}},true);
 {const m=location.hash.match(/^#g([0-9]+)$/);if(m&&P.some(x=>x.i===+m[1]))playGame(+m[1]);}
